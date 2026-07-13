@@ -1,0 +1,1721 @@
+/* ==========================================================
+   TODO KIT
+   Shared Tool Styles
+   Version : 1.0
+   Author  : Krishna
+========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================================
+   VARIABLES
+========================================================== */
+
+:root{
+
+    --bg:#FFF6EF;
+
+    --card:#FFFCFA;
+
+    --primary:#A97248;
+
+    --primary-dark:#8D5F3C;
+
+    --primary-light:#E4B088;
+
+    --secondary:#D39C73;
+
+    --border:#E9D7C8;
+
+    --text:#49352A;
+
+    --text-light:#796658;
+
+    --success:#4CAF50;
+
+    --danger:#E74C3C;
+
+    --shadow:
+
+        0 18px 40px rgba(169,114,72,.12);
+
+    --shadow-hover:
+
+        0 30px 60px rgba(169,114,72,.18);
+
+    --radius:24px;
+
+    --transition:.30s ease;
+
+}
+
+
+/* ==========================================================
+   RESET
+========================================================== */
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:"Poppins",sans-serif;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+}
+
+img{
+
+    max-width:100%;
+
+}
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+button{
+
+    font-family:inherit;
+
+}
+
+input{
+
+    font-family:inherit;
+
+}
+
+
+
+/* ==========================================================
+   CONTAINER
+========================================================== */
+
+.container{
+
+    width:min(1200px,92%);
+
+    margin:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:32px;
+
+    padding-bottom:100px;
+
+}
+
+
+
+/* ==========================================================
+   HERO
+========================================================== */
+
+.hero{
+
+    width:min(900px,92%);
+
+    margin:70px auto 55px;
+
+    text-align:center;
+
+}
+
+.hero h1{
+
+    font-size:3.8rem;
+
+    font-weight:800;
+
+    margin-bottom:20px;
+
+}
+
+.hero p{
+
+    color:var(--text-light);
+
+    line-height:1.8;
+
+    max-width:700px;
+
+    margin:auto;
+
+}
+
+
+
+/* ==========================================================
+   BACK BUTTON
+========================================================== */
+
+.back-link{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    margin-bottom:30px;
+
+    transition:var(--transition);
+
+}
+
+.back-link:hover{
+
+    transform:translateX(-5px);
+
+}
+
+
+
+/* ==========================================================
+   SHARED CARD
+========================================================== */
+
+.glass-card{
+
+    background:rgba(255,252,250,.90);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    backdrop-filter:blur(16px);
+
+    box-shadow:var(--shadow);
+
+    padding:36px;
+
+    transition:var(--transition);
+
+}
+
+.glass-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:var(--shadow-hover);
+
+}
+
+.glass-card h2{
+
+    font-size:1.5rem;
+
+    margin-bottom:25px;
+
+}
+
+
+
+/* ==========================================================
+   FLEX UTILITIES
+========================================================== */
+
+.flex{
+
+    display:flex;
+
+}
+
+.flex-center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.space-between{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.column{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+
+/* ==========================================================
+   GRID
+========================================================== */
+
+.grid-2{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:24px;
+
+}
+
+.grid-3{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:24px;
+
+}
+
+.grid-4{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:24px;
+
+}
+
+
+
+/* ==========================================================
+   HEADINGS
+========================================================== */
+
+.section-title{
+
+    font-size:1.6rem;
+
+    margin-bottom:12px;
+
+}
+
+.section-description{
+
+    color:var(--text-light);
+
+    line-height:1.7;
+
+}
+
+
+
+/* ==========================================================
+   SPACING
+========================================================== */
+
+.mt-20{
+
+    margin-top:20px;
+
+}
+
+.mt-30{
+
+    margin-top:30px;
+
+}
+
+.mt-40{
+
+    margin-top:40px;
+
+}
+
+.mb-20{
+
+    margin-bottom:20px;
+
+}
+
+.mb-30{
+
+    margin-bottom:30px;
+
+}
+
+
+
+/* ==========================================================
+   HIDDEN
+========================================================== */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+
+/* ==========================================================
+   ANIMATION
+========================================================== */
+
+.fade-up{
+
+    animation:fadeUp .7s ease both;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+/* ==========================================================
+   BUTTONS
+========================================================== */
+
+.primary-btn,
+.secondary-btn,
+.browse-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    padding:15px 34px;
+
+    border:none;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+}
+
+.primary-btn{
+
+    background:var(--primary);
+
+    color:#fff;
+
+    box-shadow:0 12px 28px rgba(169,114,72,.25);
+
+}
+
+.primary-btn:hover{
+
+    background:var(--primary-dark);
+
+    transform:translateY(-4px);
+
+    box-shadow:0 20px 40px rgba(169,114,72,.35);
+
+}
+
+.secondary-btn{
+
+    background:#FFF;
+
+    border:1px solid var(--border);
+
+    color:var(--text);
+
+}
+
+.secondary-btn:hover{
+
+    background:#FDF7F2;
+
+}
+
+.browse-btn{
+
+    background:var(--primary-light);
+
+    color:var(--text);
+
+}
+
+.browse-btn:hover{
+
+    background:#DDA174;
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/* ==========================================================
+   ACTION SECTION
+========================================================== */
+
+.action-section{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-top:20px;
+
+}
+
+.action-section .primary-btn{
+
+    min-width:240px;
+
+}
+
+
+
+/* ==========================================================
+   UPLOAD ZONE
+========================================================== */
+
+.drop-zone{
+
+    border:2px dashed var(--border);
+
+    border-radius:24px;
+
+    padding:60px 40px;
+
+    background:#FFFDFB;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+
+}
+
+.drop-zone:hover{
+
+    border-color:var(--primary);
+
+    background:#FFF8F3;
+
+    transform:translateY(-4px);
+
+}
+
+.drop-zone.dragover{
+
+    border-color:var(--primary);
+
+    background:#FFF2E8;
+
+    transform:scale(1.01);
+
+}
+
+
+
+/* ==========================================================
+   UPLOAD ICON
+========================================================== */
+
+.upload-icon{
+
+    width:90px;
+
+    height:90px;
+
+    margin:auto;
+
+    margin-bottom:24px;
+
+    border-radius:22px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:var(--primary-light);
+
+    font-size:2.4rem;
+
+    transition:var(--transition);
+
+}
+
+.drop-zone:hover .upload-icon{
+
+    transform:rotate(-8deg) scale(1.08);
+
+}
+
+
+
+/* ==========================================================
+   FILE CARD
+========================================================== */
+
+.file-info{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+.file-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.pdf-icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:18px;
+
+    background:var(--primary-light);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:2rem;
+
+}
+
+.file-left h3{
+
+    font-size:1.1rem;
+
+    margin-bottom:6px;
+
+}
+
+.file-left p{
+
+    color:var(--text-light);
+
+}
+
+
+
+/* ==========================================================
+   REMOVE BUTTON
+========================================================== */
+
+.danger-btn{
+
+    padding:14px 24px;
+
+    background:#FFF2F0;
+
+    color:var(--danger);
+
+    border:none;
+
+    border-radius:14px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+
+}
+
+.danger-btn:hover{
+
+    background:#FFE7E4;
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/* ==========================================================
+   INPUTS
+========================================================== */
+
+input[type="text"],
+input[type="number"],
+select{
+
+    width:100%;
+
+    padding:16px;
+
+    border-radius:16px;
+
+    border:1px solid var(--border);
+
+    background:#fff;
+
+    color:var(--text);
+
+    font-size:1rem;
+
+    transition:var(--transition);
+
+}
+
+input:focus,
+select:focus{
+
+    outline:none;
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 0 4px rgba(169,114,72,.10);
+
+}
+
+label{
+
+    display:block;
+
+    margin-bottom:10px;
+
+    font-weight:600;
+
+}
+
+
+
+/* ==========================================================
+   PAGE RANGE
+========================================================== */
+
+.range-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:24px;
+
+}
+
+
+
+/* ==========================================================
+   RADIO BUTTONS
+========================================================== */
+
+.radio-wrapper{
+
+    display:flex;
+
+    gap:32px;
+
+    flex-wrap:wrap;
+
+}
+
+.radio-wrapper label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    cursor:pointer;
+
+    margin-bottom:0;
+
+}
+
+.radio-wrapper input{
+
+    accent-color:var(--primary);
+
+    width:18px;
+
+    height:18px;
+
+}
+
+
+
+/* ==========================================================
+   OPTION CARDS
+   (Rotate / Compress Quality etc.)
+========================================================== */
+
+.option-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+    gap:20px;
+
+}
+
+.option-card{
+
+    padding:28px;
+
+    border-radius:20px;
+
+    border:2px solid var(--border);
+
+    background:#FFFDFB;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+
+    text-align:center;
+
+}
+
+.option-card:hover{
+
+    transform:translateY(-5px);
+
+    border-color:var(--primary);
+
+    box-shadow:var(--shadow);
+
+}
+
+.option-card.active{
+
+    background:var(--primary);
+
+    color:#fff;
+
+    border-color:var(--primary);
+
+}
+/* ==========================================================
+   PROGRESS CARD
+========================================================== */
+
+.progress-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.progress-bar{
+
+    width:100%;
+
+    height:14px;
+
+    border-radius:999px;
+
+    background:#F3E6DB;
+
+    overflow:hidden;
+
+}
+
+.progress-fill{
+
+    width:0%;
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    transition:width .35s ease;
+
+}
+
+
+
+/* ==========================================================
+   RESULT CARD
+========================================================== */
+
+.result-card{
+
+    text-align:center;
+
+}
+
+.result-card h2{
+
+    font-size:2rem;
+
+    margin-bottom:15px;
+
+}
+
+.result-card p{
+
+    color:var(--text-light);
+
+    line-height:1.8;
+
+    margin-bottom:28px;
+
+}
+
+
+
+/* ==========================================================
+   LOADING OVERLAY
+========================================================== */
+
+.loading-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(255,246,239,.75);
+
+    backdrop-filter:blur(12px);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    z-index:9999;
+
+}
+
+.loading-overlay.hidden{
+
+    display:none;
+
+}
+
+
+
+/* ==========================================================
+   SPINNER
+========================================================== */
+
+.spinner{
+
+    width:75px;
+
+    height:75px;
+
+    border-radius:50%;
+
+    border:6px solid #ECD8C7;
+
+    border-top-color:var(--primary);
+
+    animation:spinner .9s linear infinite;
+
+}
+
+.loading-overlay p{
+
+    margin-top:25px;
+
+    font-weight:600;
+
+    color:var(--text);
+
+    font-size:1.05rem;
+
+}
+
+@keyframes spinner{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+
+/* ==========================================================
+   TOAST
+========================================================== */
+
+.toast{
+
+    position:fixed;
+
+    right:35px;
+
+    bottom:35px;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    padding:18px 28px;
+
+    border-radius:18px;
+
+    box-shadow:var(--shadow-hover);
+
+    z-index:99999;
+
+    animation:toastSlide .35s ease;
+
+}
+
+.toast.hidden{
+
+    display:none;
+
+}
+
+@keyframes toastSlide{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* ==========================================================
+   SUCCESS MESSAGE
+========================================================== */
+
+.success{
+
+    color:var(--success);
+
+    font-weight:700;
+
+}
+
+.error{
+
+    color:var(--danger);
+
+    font-weight:700;
+
+}
+
+
+
+/* ==========================================================
+   CARD HOVER EFFECTS
+========================================================== */
+
+.glass-card:hover .pdf-icon{
+
+    transform:scale(1.08);
+
+}
+
+.glass-card:hover .upload-icon{
+
+    transform:rotate(-10deg) scale(1.08);
+
+}
+
+.upload-icon,
+
+.pdf-icon{
+
+    transition:var(--transition);
+
+}
+
+
+
+/* ==========================================================
+   BUTTON CLICK EFFECT
+========================================================== */
+
+.primary-btn:active,
+
+.secondary-btn:active,
+
+.browse-btn:active,
+
+.danger-btn:active{
+
+    transform:scale(.97);
+
+}
+
+
+
+/* ==========================================================
+   INPUT PLACEHOLDER
+========================================================== */
+
+input::placeholder{
+
+    color:#B49B8A;
+
+}
+
+
+
+/* ==========================================================
+   TEXT SELECTION
+========================================================== */
+
+::selection{
+
+    background:var(--primary-light);
+
+    color:var(--text);
+
+}
+
+
+
+/* ==========================================================
+   DIVIDER
+========================================================== */
+
+.divider{
+
+    width:100%;
+
+    height:1px;
+
+    background:var(--border);
+
+    margin:25px 0;
+
+}
+
+
+
+/* ==========================================================
+   BADGE
+========================================================== */
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 14px;
+
+    background:#FFF3E9;
+
+    color:var(--primary);
+
+    border-radius:999px;
+
+    font-size:.9rem;
+
+    font-weight:600;
+
+}
+
+
+
+/* ==========================================================
+   EMPTY STATE
+========================================================== */
+
+.empty-state{
+
+    padding:50px 20px;
+
+    text-align:center;
+
+    color:var(--text-light);
+
+}
+
+.empty-state svg{
+
+    width:70px;
+
+    height:70px;
+
+    margin-bottom:18px;
+
+}
+/* ==========================================================
+   RESPONSIVE DESIGN
+========================================================== */
+
+@media (max-width: 1200px){
+
+    .container{
+
+        width:95%;
+
+    }
+
+}
+
+@media (max-width: 992px){
+
+    .hero h1{
+
+        font-size:3rem;
+
+    }
+
+    .hero p{
+
+        max-width:650px;
+
+    }
+
+    .grid-4{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .grid-3{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .file-info{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .hero{
+
+        margin:45px auto;
+
+    }
+
+    .hero h1{
+
+        font-size:2.5rem;
+
+    }
+
+    .hero p{
+
+        font-size:.95rem;
+
+    }
+
+    .glass-card{
+
+        padding:28px;
+
+    }
+
+    .range-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .grid-3,
+
+    .grid-2{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .radio-wrapper{
+
+        flex-direction:column;
+
+        gap:18px;
+
+    }
+
+    .option-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .action-section .primary-btn{
+
+        width:100%;
+
+    }
+
+}
+
+@media (max-width:480px){
+
+    .hero h1{
+
+        font-size:2rem;
+
+    }
+
+    .hero p{
+
+        font-size:.9rem;
+
+    }
+
+    .glass-card{
+
+        padding:22px;
+
+        border-radius:18px;
+
+    }
+
+    .drop-zone{
+
+        padding:40px 18px;
+
+    }
+
+    .upload-icon{
+
+        width:70px;
+
+        height:70px;
+
+        font-size:2rem;
+
+    }
+
+    .pdf-icon{
+
+        width:55px;
+
+        height:55px;
+
+        font-size:1.5rem;
+
+    }
+
+    .toast{
+
+        left:20px;
+
+        right:20px;
+
+        bottom:20px;
+
+        text-align:center;
+
+    }
+
+}
+
+
+
+/* ==========================================================
+   HOVER ANIMATIONS
+========================================================== */
+
+.glass-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.glass-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-100%;
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(
+
+        120deg,
+
+        transparent,
+
+        rgba(255,255,255,.25),
+
+        transparent
+
+    );
+
+    transition:.7s;
+
+}
+
+.glass-card:hover::before{
+
+    left:100%;
+
+}
+
+
+
+/* ==========================================================
+   FLOAT ANIMATION
+========================================================== */
+
+.float{
+
+    animation:floating 4s ease-in-out infinite;
+
+}
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* ==========================================================
+   FADE ANIMATIONS
+========================================================== */
+
+.fade-in{
+
+    animation:fadeIn .5s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+.slide-up{
+
+    animation:slideUp .6s ease;
+
+}
+
+@keyframes slideUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* ==========================================================
+   UTILITIES
+========================================================== */
+
+.text-center{
+
+    text-align:center;
+
+}
+
+.w-full{
+
+    width:100%;
+
+}
+
+.rounded{
+
+    border-radius:var(--radius);
+
+}
+
+.shadow{
+
+    box-shadow:var(--shadow);
+
+}
+
+.shadow-hover{
+
+    transition:var(--transition);
+
+}
+
+.shadow-hover:hover{
+
+    box-shadow:var(--shadow-hover);
+
+}
+
+.pointer{
+
+    cursor:pointer;
+
+}
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+
+/* Margin Utilities */
+
+.mt-10{margin-top:10px;}
+.mt-20{margin-top:20px;}
+.mt-30{margin-top:30px;}
+.mt-40{margin-top:40px;}
+.mt-50{margin-top:50px;}
+
+.mb-10{margin-bottom:10px;}
+.mb-20{margin-bottom:20px;}
+.mb-30{margin-bottom:30px;}
+.mb-40{margin-bottom:40px;}
+
+.p-20{padding:20px;}
+.p-30{padding:30px;}
+.p-40{padding:40px;}
+
+
+
+/* ==========================================================
+   ACCESSIBILITY
+========================================================== */
+
+button:focus-visible,
+
+input:focus-visible,
+
+select:focus-visible,
+
+a:focus-visible{
+
+    outline:3px solid var(--primary-light);
+
+    outline-offset:4px;
+
+}
+
+
+
+/* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#F5E8DC;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary-light);
+
+    border-radius:100px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--primary);
+
+}
+
+
+
+/* ==========================================================
+   PRINT
+========================================================== */
+
+@media print{
+
+    .navbar,
+
+    .footer,
+
+    .toast,
+
+    .loading-overlay{
+
+        display:none !important;
+
+    }
+
+}
+
+.range-value{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:18px;
+
+    color:var(--text-light);
+
+}
+
+.range-value strong{
+
+    color:var(--primary);
+
+    font-size:1.3rem;
+
+}
+
+/* ==========================================================
+   END OF TOOLKIT DESIGN SYSTEM
+========================================================== */

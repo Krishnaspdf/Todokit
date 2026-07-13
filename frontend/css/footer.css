@@ -1,0 +1,27 @@
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+
+    margin-top: var(--space-9);
+
+    padding: var(--space-6);
+
+    text-align: center;
+
+    color: var(--color-text-light);
+
+    border-top: 1px solid var(--color-border);
+
+}
+
+footer p:first-child {
+
+    font-weight: var(--fw-semibold);
+
+    color: var(--color-primary);
+
+    margin-bottom: var(--space-2);
+
+}

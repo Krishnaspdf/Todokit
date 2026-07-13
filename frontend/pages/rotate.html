@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rotate PDF | TodoKit</title>
+
+    <link rel="stylesheet" href="../css/reset.css">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/navbar.css">
+<link rel="stylesheet" href="../css/footer.css">
+<link rel="stylesheet" href="../css/tools.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <a href="../index.html">
+
+            <img src="../assets/todokit_icon_only.svg"> 
+            TodoKit
+
+        </a>
+
+    </div>
+
+    <nav>
+
+        <a href="../index.html">Home</a>
+
+        <a href="#">Documentation</a>
+
+        <a href="#">GitHub</a>
+
+    </nav>
+
+</header>
+
+
+
+<section class="hero">
+
+    <a href="../index.html" class="back-link">
+
+        ← Back to Home
+
+    </a>
+
+    <h1>
+
+        Rotate PDF
+
+    </h1>
+
+    <p>
+
+        Rotate every page or selected pages of your PDF in just a few clicks.
+
+    </p>
+
+</section>
+
+
+
+
+<main class="container">
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Upload PDF
+
+    </h2>
+
+    <div
+        class="drop-zone"
+        id="drop-zone"
+    >
+
+        <div class="upload-icon">
+
+            🔄
+
+        </div>
+
+        <h3>
+
+            Drag & Drop your PDF
+
+        </h3>
+
+        <p>
+
+            or
+
+        </p>
+
+        <label
+            for="pdf-upload"
+            class="browse-btn"
+        >
+
+            Browse File
+
+        </label>
+
+        <input
+            hidden
+            type="file"
+            id="pdf-upload"
+            accept=".pdf"
+        >
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    class="glass-card hidden"
+    id="file-card"
+>
+
+    <h2>
+
+        Selected File
+
+    </h2>
+
+    <div class="file-info">
+
+        <div class="file-left">
+
+            <span class="pdf-icon">
+
+                📄
+
+            </span>
+
+            <div>
+
+                <h3 id="file-name">
+
+                    resume.pdf
+
+                </h3>
+
+                <p id="file-size">
+
+                    2.3 MB
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <button
+            id="remove-file"
+            class="danger-btn"
+        >
+
+            Remove
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Rotation
+
+    </h2>
+
+    <div class="option-grid">
+
+        <button class="rotate-option active">
+
+            ↻ 90°
+
+        </button>
+
+        <button class="rotate-option">
+
+            ↺ 180°
+
+        </button>
+
+        <button class="rotate-option">
+
+            ↻ 270°
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Rotate Pages
+
+    </h2>
+
+    <div class="radio-wrapper">
+
+        <label>
+
+            <input
+                checked
+                type="radio"
+                name="mode"
+            >
+
+            All Pages
+
+        </label>
+
+        <label>
+
+            <input
+                type="radio"
+                name="mode"
+            >
+
+            Custom Range
+
+        </label>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Page Range
+
+    </h2>
+
+    <div class="range-grid">
+
+        <div>
+
+            <label>
+
+                From
+
+            </label>
+
+            <input
+                type="number"
+                value="1"
+            >
+
+        </div>
+
+        <div>
+
+            <label>
+
+                To
+
+            </label>
+
+            <input
+                type="number"
+                value="2"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="action-section">
+
+    <button
+        id="rotate-btn"
+        class="primary-btn"
+    >
+
+        Rotate PDF
+
+    </button>
+
+</section>
+
+
+
+
+
+<section
+    id="progress-card"
+    class="glass-card hidden"
+>
+
+    <h2>
+
+        Processing...
+
+    </h2>
+
+    <div class="progress-bar">
+
+        <div class="progress-fill"></div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    id="result-card"
+    class="glass-card hidden"
+>
+
+    <h2>
+
+        Rotation Complete 🎉
+
+    </h2>
+
+    <p>
+
+        Your rotated PDF is ready.
+
+    </p>
+
+    <button class="primary-btn">
+
+        Download PDF
+
+    </button>
+
+</section>
+
+</main>
+
+
+
+
+
+<div
+    id="loading-overlay"
+    class="loading-overlay hidden"
+>
+
+    <div class="spinner"></div>
+
+    <p>
+
+        Rotating PDF...
+
+    </p>
+
+</div>
+
+
+
+
+
+<div
+    id="toast"
+    class="toast hidden"
+>
+
+    Success
+
+</div>
+
+
+
+
+
+<footer class="footer">
+
+    <p>
+
+        © 2026 TodoKit • Built by Krishna
+
+    </p>
+
+</footer>
+
+<script src="../js/tools/rotate.js"></script>
+
+</body>
+
+</html>

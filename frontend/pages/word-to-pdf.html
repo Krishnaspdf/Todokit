@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Word to PDF | TodoKit</title>
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/tools.css">
+
+    <link rel="icon" href="../favicon.ico">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <a href="../index.html">
+
+            <img src="../assets/todokit_icon_only.svg">
+            TodoKit
+
+        </a>
+
+    </div>
+
+    <nav>
+
+        <a href="../index.html">Home</a>
+
+        <a href="#">Documentation</a>
+
+        <a href="#">GitHub</a>
+
+    </nav>
+
+</header>
+
+
+
+
+
+<section class="hero fade-up">
+
+    <a
+        href="../index.html"
+        class="back-link"
+    >
+
+        ← Back to Home
+
+    </a>
+
+    <h1>
+
+        Word to PDF
+
+    </h1>
+
+    <p>
+
+        Convert Microsoft Word documents into high-quality PDF files while preserving formatting and layout.
+
+    </p>
+
+</section>
+
+
+
+
+
+<main class="container">
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Upload Word Document
+
+    </h2>
+
+    <div
+        id="drop-zone"
+        class="drop-zone"
+    >
+
+        <div class="upload-icon">
+
+            📝
+
+        </div>
+
+        <h3>
+
+            Drag & Drop Word File
+
+        </h3>
+
+        <p>
+
+            or
+
+        </p>
+
+        <label
+            for="word-upload"
+            class="browse-btn"
+        >
+
+            Browse File
+
+        </label>
+
+        <input
+            hidden
+            id="word-upload"
+            type="file"
+            accept=".doc,.docx"
+        >
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    id="file-card"
+    class="glass-card hidden"
+>
+
+    <h2>
+
+        Selected Document
+
+    </h2>
+
+    <div class="file-info">
+
+        <div class="file-left">
+
+            <div class="pdf-icon">
+
+                📝
+
+            </div>
+
+            <div>
+
+                <h3 id="file-name">
+
+                    Resume.docx
+
+                </h3>
+
+                <p id="file-size">
+
+                    1.8 MB
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <button
+            id="remove-file"
+            class="danger-btn"
+        >
+
+            Remove
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        PDF Options
+
+    </h2>
+
+    <label>
+
+        Page Size
+
+    </label>
+
+    <select id="page-size">
+
+        <option selected>
+
+            A4
+
+        </option>
+
+        <option>
+
+            Letter
+
+        </option>
+
+        <option>
+
+            Legal
+
+        </option>
+
+    </select>
+
+    <label class="mt-30">
+
+        Page Orientation
+
+    </label>
+
+    <select id="orientation">
+
+        <option selected>
+
+            Portrait
+
+        </option>
+
+        <option>
+
+            Landscape
+
+        </option>
+
+    </select>
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Conversion Settings
+
+    </h2>
+
+    <div class="radio-wrapper">
+
+        <label>
+
+            <input
+                checked
+                type="checkbox"
+            >
+
+            Preserve Formatting
+
+        </label>
+
+        <label>
+
+            <input
+                checked
+                type="checkbox"
+            >
+
+            Embed Fonts
+
+        </label>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Output Quality
+
+    </h2>
+
+    <label>
+
+        PDF Quality
+
+    </label>
+
+    <input
+        id="quality-slider"
+        type="range"
+        min="1"
+        max="100"
+        value="90"
+    >
+
+</section>
+
+
+
+
+
+<section class="action-section">
+
+    <button
+        id="convert-btn"
+        class="primary-btn"
+    >
+
+        Convert to PDF
+
+    </button>
+
+</section>
+
+
+
+
+
+<section
+    id="progress-card"
+    class="glass-card hidden"
+>
+
+    <h2>
+
+        Converting...
+
+    </h2>
+
+    <div class="progress-bar">
+
+        <div
+            id="progress-fill"
+            class="progress-fill"
+        ></div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    id="result-card"
+    class="glass-card hidden result-card"
+>
+
+    <h2>
+
+        Conversion Complete 🎉
+
+    </h2>
+
+    <p>
+
+        Your PDF is ready for download.
+
+    </p>
+
+    <button
+        id="download-btn"
+        class="primary-btn"
+    >
+
+        Download PDF
+
+    </button>
+
+</section>
+
+</main>
+
+
+
+
+
+<div
+    id="loading-overlay"
+    class="loading-overlay hidden"
+>
+
+    <div class="spinner"></div>
+
+    <p>
+
+        Converting Word to PDF...
+
+    </p>
+
+</div>
+
+<div
+    id="toast"
+    class="toast hidden"
+>
+    Conversion Successful
+</div>
+<footer class="footer">
+    <p>
+        © 2026 TodoKit • Built with ❤️ by Krishna
+    </p>
+</footer>
+<script src="../js/tools/word-to-pdf.js"></script>
+</body>
+</html>

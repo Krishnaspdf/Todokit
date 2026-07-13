@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PDF to Word | TodoKit</title>
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/tools.css">
+
+    <link rel="icon" href="../favicon.ico">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <a href="../index.html">
+
+            <img src="../assets/todokit_icon_only.svg"> 
+            TodoKit
+
+        </a>
+
+    </div>
+
+    <nav>
+
+        <a href="../index.html">Home</a>
+
+        <a href="#">Documentation</a>
+
+        <a href="#">GitHub</a>
+
+    </nav>
+
+</header>
+
+
+
+
+
+<section class="hero fade-up">
+
+    <a
+        href="../index.html"
+        class="back-link"
+    >
+
+        ← Back to Home
+
+    </a>
+
+    <h1>
+
+        PDF to Word
+
+    </h1>
+
+    <p>
+
+        Convert your PDF into an editable Microsoft Word document while preserving formatting.
+
+    </p>
+
+</section>
+
+
+
+
+
+<main class="container">
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Upload PDF
+
+    </h2>
+
+    <div
+        class="drop-zone"
+        id="drop-zone"
+    >
+
+        <div class="upload-icon">
+
+            📄
+
+        </div>
+
+        <h3>
+
+            Drag & Drop PDF Here
+
+        </h3>
+
+        <p>
+
+            or
+
+        </p>
+
+        <label
+            for="pdf-upload"
+            class="browse-btn"
+        >
+
+            Browse PDF
+
+        </label>
+
+        <input
+            hidden
+            id="pdf-upload"
+            type="file"
+            accept=".pdf"
+        >
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    id="file-card"
+    class="glass-card hidden"
+>
+
+    <h2>
+
+        Selected PDF
+
+    </h2>
+
+    <div class="file-info">
+
+        <div class="file-left">
+
+            <div class="pdf-icon">
+
+                📄
+
+            </div>
+
+            <div>
+
+                <h3 id="file-name">
+
+                    report.pdf
+
+                </h3>
+
+                <p id="file-size">
+
+                    5.2 MB
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <button
+            id="remove-file"
+            class="danger-btn"
+        >
+
+            Remove
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Conversion Options
+
+    </h2>
+
+    <label>
+
+        Output Format
+
+    </label>
+
+    <select id="output-format">
+
+        <option value="docx">
+
+            Microsoft Word (.docx)
+
+        </option>
+
+        <option value="doc">
+
+            Microsoft Word (.doc)
+
+        </option>
+
+    </select>
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        OCR Language
+
+    </h2>
+
+    <select id="ocr-language">
+
+        <option selected>
+
+            English
+
+        </option>
+
+        <option>
+
+            Hindi
+
+        </option>
+
+        <option>
+
+            French
+
+        </option>
+
+        <option>
+
+            German
+
+        </option>
+
+        <option>
+
+            Spanish
+
+        </option>
+
+    </select>
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Conversion Settings
+
+    </h2>
+
+    <div class="radio-wrapper">
+
+        <label>
+
+            <input
+                checked
+                type="checkbox"
+            >
+
+            Preserve Layout
+
+        </label>
+
+        <label>
+
+            <input
+                checked
+                type="checkbox"
+            >
+
+            Extract Images
+
+        </label>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="action-section">
+
+    <button
+        id="convert-btn"
+        class="primary-btn"
+    >
+
+        Convert to Word
+
+    </button>
+
+</section>
+
+
+
+
+
+<section
+    id="progress-card"
+    class="glass-card hidden"
+>
+
+    <h2>
+
+        Converting...
+
+    </h2>
+
+    <div class="progress-bar">
+
+        <div
+            id="progress-fill"
+            class="progress-fill"
+        ></div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    id="result-card"
+    class="glass-card hidden result-card"
+>
+
+    <h2>
+
+        Conversion Complete 🎉
+
+    </h2>
+
+    <p>
+
+        Your Word document is ready to download.
+
+    </p>
+
+    <button
+        id="download-btn"
+        class="primary-btn"
+    >
+
+        Download Word File
+
+    </button>
+
+</section>
+
+</main>
+
+
+
+
+
+<div
+    id="loading-overlay"
+    class="loading-overlay hidden"
+>
+
+    <div class="spinner"></div>
+
+    <p>
+
+        Converting PDF to Word...
+
+    </p>
+
+</div>
+
+
+
+
+
+<div
+    id="toast"
+    class="toast hidden"
+>
+
+    Conversion Successful
+
+</div>
+
+
+
+
+
+<footer class="footer">
+
+    <p>
+
+        © 2026 TodoKit • Built with ❤️ by Krishna
+
+    </p>
+
+</footer>
+
+
+
+
+
+<script src="../js/tools/pdf-to-word.js"></script>
+
+</body>
+
+</html>

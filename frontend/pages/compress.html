@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Compress PDF | TodoKit</title>
+
+    <!-- Global CSS -->
+
+    <link rel="stylesheet" href="../css/reset.css">
+
+    <link rel="stylesheet" href="../css/variables.css">
+
+    <link rel="stylesheet" href="../css/navbar.css">
+
+    <link rel="stylesheet" href="../css/footer.css">
+
+    <link rel="stylesheet" href="../css/tools.css">
+
+    <link
+        rel="icon"
+        href="../favicon.ico"
+    >
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- NAVBAR -->
+    <!-- ========================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <a href="../index.html">
+
+                <img src="../assets/todokit_icon_only.svg">
+                TodoKit
+
+            </a>
+
+        </div>
+
+        <nav>
+
+            <a href="../index.html">
+
+                Home
+
+            </a>
+
+            <a href="#">
+
+                Documentation
+
+            </a>
+
+            <a href="#">
+
+                GitHub
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ========================= -->
+    <!-- HERO -->
+    <!-- ========================= -->
+
+    <section class="hero fade-up">
+
+        <a
+            href="../index.html"
+            class="back-link"
+        >
+
+            ← Back to Home
+
+        </a>
+
+        <h1>
+
+            Compress PDF
+
+        </h1>
+
+        <p>
+
+            Reduce your PDF size while preserving the best possible
+            quality. Choose exactly how large you want the final
+            document to be.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- MAIN -->
+    <!-- ========================= -->
+
+    <main class="container">
+
+
+
+        <!-- ========================= -->
+        <!-- Upload -->
+        <!-- ========================= -->
+
+        <section class="glass-card">
+
+            <h2>
+
+                Upload PDF
+
+            </h2>
+
+            <div
+                id="drop-zone"
+                class="drop-zone"
+            >
+
+                <div class="upload-icon">
+
+                    🗜️
+
+                </div>
+
+                <h3>
+
+                    Drag & Drop PDF Here
+
+                </h3>
+
+                <p>
+
+                    or
+
+                </p>
+
+                <label
+                    class="browse-btn"
+                    for="pdf-upload"
+                >
+
+                    Browse File
+
+                </label>
+
+                <input
+                    hidden
+                    id="pdf-upload"
+                    type="file"
+                    accept=".pdf"
+                >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================= -->
+        <!-- Selected File -->
+        <!-- ========================= -->
+
+        <section
+            id="file-card"
+            class="glass-card hidden"
+        >
+
+            <h2>
+
+                Selected PDF
+
+            </h2>
+
+            <div class="file-info">
+
+                <div class="file-left">
+
+                    <div class="pdf-icon">
+
+                        📄
+
+                    </div>
+
+                    <div>
+
+                        <h3 id="file-name">
+
+                            Resume.pdf
+
+                        </h3>
+
+                        <p id="file-size">
+
+                            25.8 MB
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button
+                    id="remove-file"
+                    class="danger-btn"
+                >
+
+                    Remove
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================= -->
+        <!-- Compression Target -->
+        <!-- ========================= -->
+
+        <section class="glass-card">
+
+            <h2>
+
+                Compression Target
+
+            </h2>
+
+            <p class="subtitle">
+
+                Original File Size
+
+            </p>
+
+            <h3
+                id="original-size"
+                class="original-size"
+            >
+
+                25.8 MB
+
+            </h3>
+
+            <label for="target-slider">
+
+                Desired File Size
+
+            </label>
+
+            <input
+                id="target-slider"
+                type="range"
+                min="1"
+                max="25"
+                value="10"
+            >
+
+            <div class="range-labels">
+
+                <span>
+
+                    1 MB
+
+                </span>
+
+                <strong id="slider-value">
+
+                    10 MB
+
+                </strong>
+
+                <span id="max-size">
+
+                    25 MB
+
+                </span>
+
+            </div>
+
+        </section>
+                <!-- ========================= -->
+        <!-- Estimated Compression -->
+        <!-- ========================= -->
+
+        <section class="glass-card">
+
+            <h2>
+
+                Compression Estimate
+
+            </h2>
+
+            <div class="estimate-grid">
+
+                <div class="estimate-card">
+
+                    <span>
+
+                        Original Size
+
+                    </span>
+
+                    <h3 id="estimate-original">
+
+                        25.8 MB
+
+                    </h3>
+
+                </div>
+
+                <div class="estimate-card">
+
+                    <span>
+
+                        Target Size
+
+                    </span>
+
+                    <h3 id="estimate-target">
+
+                        10 MB
+
+                    </h3>
+
+                </div>
+
+                <div class="estimate-card">
+
+                    <span>
+
+                        Estimated Reduction
+
+                    </span>
+
+                    <h3 id="estimate-percent">
+
+                        61%
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <!-- ========================= -->
+        <!-- Compression Mode -->
+        <!-- ========================= -->
+
+        <section class="glass-card">
+
+            <h2>
+
+                Compression Mode
+
+            </h2>
+
+            <p class="subtitle">
+
+                Choose how aggressively TodoKit should compress your PDF.
+
+            </p>
+
+            <div class="mode-grid">
+
+                <label class="mode-card active">
+
+                    <input
+                        checked
+                        hidden
+                        type="radio"
+                        name="mode"
+                        value="balanced"
+                    >
+
+                    <h3>
+
+                        Balanced
+
+                    </h3>
+
+                    <p>
+
+                        Best quality with a significant size reduction.
+
+                    </p>
+
+                </label>
+
+                <label class="mode-card">
+
+                    <input
+                        hidden
+                        type="radio"
+                        name="mode"
+                        value="aggressive"
+                    >
+
+                    <h3>
+
+                        Aggressive
+
+                    </h3>
+
+                    <p>
+
+                        Smaller file with minor quality loss.
+
+                    </p>
+
+                </label>
+
+                <label class="mode-card">
+
+                    <input
+                        hidden
+                        type="radio"
+                        name="mode"
+                        value="maximum"
+                    >
+
+                    <h3>
+
+                        Maximum
+
+                    </h3>
+
+                    <p>
+
+                        Smallest file size possible.
+
+                    </p>
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <!-- ========================= -->
+        <!-- Compress Button -->
+        <!-- ========================= -->
+
+        <section class="action-section">
+
+            <button
+                id="compress-btn"
+                class="primary-btn"
+            >
+
+                Compress PDF
+
+            </button>
+
+        </section>
+
+
+
+
+
+        <!-- ========================= -->
+        <!-- Progress -->
+        <!-- ========================= -->
+
+        <section
+            id="progress-card"
+            class="glass-card hidden"
+        >
+
+            <h2>
+
+                Compressing PDF...
+
+            </h2>
+
+            <div class="progress-bar">
+
+                <div
+                    id="progress-fill"
+                    class="progress-fill"
+                ></div>
+
+            </div>
+
+            <p
+                id="progress-text"
+                class="progress-text"
+            >
+
+                Optimizing your document...
+
+            </p>
+
+        </section>
+
+
+
+
+
+        <!-- ========================= -->
+        <!-- Result -->
+        <!-- ========================= -->
+
+        <section
+            id="result-card"
+            class="glass-card hidden result-card"
+        >
+
+            <h2>
+
+                Compression Complete 🎉
+
+            </h2>
+
+            <p>
+
+                Your PDF has been successfully compressed.
+
+            </p>
+
+            <div class="result-stats">
+
+                <div>
+
+                    <span>
+
+                        Before
+
+                    </span>
+
+                    <strong id="before-size">
+
+                        25.8 MB
+
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>
+
+                        After
+
+                    </span>
+
+                    <strong id="after-size">
+
+                        10 MB
+
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>
+
+                        Saved
+
+                    </span>
+
+                    <strong id="saved-percent">
+
+                        61%
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <button
+                id="download-btn"
+                class="primary-btn"
+            >
+
+                Download PDF
+
+            </button>
+
+        </section>
+            </main>
+
+
+
+
+
+    <!-- ========================= -->
+    <!-- Loading Overlay -->
+    <!-- ========================= -->
+
+    <div
+        id="loading-overlay"
+        class="loading-overlay hidden"
+    >
+
+        <div class="spinner"></div>
+
+        <p>
+
+            Compressing your PDF...
+
+        </p>
+
+    </div>
+
+
+
+
+
+    <!-- ========================= -->
+    <!-- Toast -->
+    <!-- ========================= -->
+
+    <div
+        id="toast"
+        class="toast hidden"
+    >
+
+        PDF Compressed Successfully 🎉
+
+    </div>
+
+
+
+
+
+    <!-- ========================= -->
+    <!-- Footer -->
+    <!-- ========================= -->
+
+    <footer class="footer">
+
+        <p>
+
+            © 2026 TodoKit • Built with ❤️ by Krishna
+
+        </p>
+
+    </footer>
+
+
+
+
+
+    <!-- ========================= -->
+    <!-- JavaScript -->
+    <!-- ========================= -->
+    <script src="../js/tools/compress.js"></script>
+    <script src="../js/components/compres.js"></script>
+
+</body>
+
+</html>

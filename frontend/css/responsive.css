@@ -1,0 +1,74 @@
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 992px) {
+
+    .navbar {
+
+        padding: var(--space-4);
+
+    }
+
+    #hero h1 {
+
+        font-size: var(--fs-4xl);
+
+    }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+
+        flex-direction: column;
+
+        gap: var(--space-4);
+
+        border-radius: var(--radius-lg);
+
+    }
+
+    .nav-links {
+
+        gap: var(--space-4);
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+    #hero {
+
+        min-height: auto;
+
+        padding: var(--space-8) var(--space-4);
+
+    }
+
+    #hero h1 {
+
+        font-size: 2.5rem;
+
+    }
+
+    #hero p {
+
+        font-size: var(--fs-base);
+
+    }
+
+    .tool-grid,
+    .feature-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

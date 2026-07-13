@@ -1,0 +1,280 @@
+/* ==========================================
+   TOOLS SECTION
+========================================== */
+
+#tools {
+
+    max-width: var(--container-width);
+
+    margin: 0 auto;
+
+    padding: 8rem var(--space-6) var(--space-9);
+
+}
+
+#tools h2 {
+
+    text-align: center;
+
+    font-family: var(--font-heading);
+
+    font-size: var(--fs-4xl);
+
+    font-weight: var(--fw-bold);
+
+    color: var(--color-text);
+
+    margin-bottom: var(--space-8);
+
+}
+
+/* ==========================================
+   TOOL GRID
+========================================== */
+
+.tool-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: var(--space-6);
+
+}
+
+/* ==========================================
+   TOOL CARD
+========================================== */
+
+.tool-card {
+
+    background: rgba(255,255,255,0.55);
+
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+
+    border: 1px solid var(--glass-border);
+
+    border-radius: var(--radius-xl);
+
+    padding: var(--space-6);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-4);
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition-normal);
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+}
+
+/* ==========================================
+   ICON
+========================================== */
+
+.tool-card h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: var(--fs-xl);
+
+    font-weight: var(--fw-semibold);
+
+    color: var(--color-primary);
+
+}
+
+.tool-card p {
+
+    color: var(--color-text-light);
+
+    font-size: var(--fs-base);
+
+    line-height: 1.7;
+
+    flex: 1;
+
+}
+
+/* ==========================================
+   OPEN TOOL BUTTON
+========================================== */
+
+.tool-card::after {
+
+    content: "Open Tool →";
+
+    font-family: var(--font-body);
+
+    font-weight: var(--fw-semibold);
+
+    color: var(--color-primary);
+
+    transition: var(--transition-fast);
+
+}
+
+.tool-card:hover::after {
+
+    transform: translateX(6px);
+
+}
+
+/* ==========================================
+   FEATURES
+========================================== */
+
+#features {
+
+    max-width: var(--container-width);
+
+    margin: 0 auto;
+
+    padding: var(--space-9) var(--space-6);
+
+}
+
+#features h2 {
+
+    text-align: center;
+
+    font-family: var(--font-heading);
+
+    font-size: var(--fs-4xl);
+
+    margin-bottom: var(--space-8);
+
+}
+
+.feature-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+
+    gap: var(--space-6);
+
+}
+
+.feature-card {
+
+    background: white;
+
+    border-radius: var(--radius-xl);
+
+    padding: var(--space-6);
+
+    text-align: center;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition-normal);
+
+}
+
+.feature-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: var(--shadow-lg);
+
+}
+
+.feature-card h3 {
+
+    color: var(--color-primary);
+
+    margin-bottom: var(--space-4);
+
+    font-family: var(--font-heading);
+
+}
+
+.feature-card p {
+
+    color: var(--color-text-light);
+
+    line-height: 1.7;
+
+}
+/* ==========================================
+   TOOL ICON
+========================================== */
+
+.tool-icon {
+
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 2rem;
+
+    background: linear-gradient(
+        135deg,
+        var(--color-secondary),
+        var(--color-primary-light)
+    );
+
+    border-radius: var(--radius-lg);
+
+    margin-bottom: var(--space-3);
+
+    transition: var(--transition-normal);
+
+}
+
+.tool-card:hover .tool-icon {
+
+    transform: rotate(-8deg) scale(1.08);
+
+}
+.tool-card{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+.tool-card:hover{
+
+    transform: translateY(-8px) scale(1.02);
+
+    border-color: var(--color-primary);
+
+    box-shadow:
+        0 15px 35px rgba(166,113,76,0.18),
+        0 0 35px rgba(208,143,97,0.12);
+
+}
+.tool-icon img{
+
+    width:36px;
+    height:36px;
+
+    object-fit:contain;
+
+}
+.tool-card:active{
+
+    transform:scale(0.98);
+
+}
+.tool-card:nth-child(1){ animation-delay:0.05s; }
+.tool-card:nth-child(2){ animation-delay:0.10s; }
+.tool-card:nth-child(3){ animation-delay:0.15s; }
+.tool-card:nth-child(4){ animation-delay:0.20s; }
+.tool-card:nth-child(5){ animation-delay:0.25s; }
+.tool-card:nth-child(6){ animation-delay:0.30s; }
+.tool-card:nth-child(7){ animation-delay:0.35s; }
+.tool-card:nth-child(8){ animation-delay:0.40s; }
+.tool-card:nth-child(9){ animation-delay:0.45s; }

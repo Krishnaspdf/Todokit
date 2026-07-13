@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merge PDFs | TodoKit</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/merge.css">
+
+</head>
+
+<body>
+
+    <!-- ==========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="../assets/todokit_icon_only.svg" alt="TodoKit Logo">
+            <span>TodoKit</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#upload">Merge PDFs</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- ==========================
+         MAIN
+    ========================== -->
+
+    <main class="merge-page">
+
+        <!-- Hero -->
+
+        <section class="merge-header">
+
+            <h1>Merge PDF Files</h1>
+
+            <p>
+                Combine multiple PDF files into one document in seconds.
+                Your files remain private and are processed securely.
+            </p>
+
+        </section>
+
+        <!-- Upload Area -->
+
+        <section id="upload" class="upload-section">
+
+            <div class="upload-box">
+
+                <img src="../assets/upload-svgrepo-com.svg" alt="Upload">
+
+                <h2>Drag & Drop PDF Files</h2>
+
+                <p>or</p>
+
+                <label for="pdfInput" class="browse-btn">
+                    Browse Files
+                </label>
+
+                <input
+                    type="file"
+                    id="pdfInput"
+                    accept=".pdf"
+                    multiple
+                    hidden
+                >
+
+            </div>
+
+        </section>
+
+        <!-- Selected Files -->
+
+        <section class="selected-files">
+
+            <div class="section-title">
+
+                <h2>Selected Files</h2>
+
+                <span id="fileCount">0 Files</span>
+
+            </div>
+
+            <div id="fileList" class="file-list">
+
+                <div class="empty-state">
+
+                    <img src="../assets/folder-svgrepo-com.svg" alt="Folder">
+
+                    <p>No PDF files selected yet.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Actions -->
+
+        <section class="merge-actions">
+
+            <button id="mergeBtn">
+
+                Merge PDFs
+
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>Built by Krishna</p>
+
+        <span>© 2026 TodoKit. All rights reserved.</span>
+
+    </footer>
+
+    <script src="../js/merge.js"></script>
+
+</body>
+
+</html>

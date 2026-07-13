@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Watermark PDF | TodoKit</title>
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/tools.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <a href="../index.html">
+
+            <img src="../assets/todokit_icon_only.svg">
+            TodoKit
+
+        </a>
+
+    </div>
+
+    <nav>
+
+        <a href="../index.html">Home</a>
+
+        <a href="#">Documentation</a>
+
+        <a href="#">GitHub</a>
+
+    </nav>
+
+</header>
+
+
+
+<section class="hero fade-up">
+
+    <a href="../index.html"
+       class="back-link">
+
+        ← Back to Home
+
+    </a>
+
+    <h1>
+
+        Watermark PDF
+
+    </h1>
+
+    <p>
+
+        Add beautiful text or image watermarks to every page of your PDF.
+
+    </p>
+
+</section>
+
+
+
+
+
+<main class="container">
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Upload PDF
+
+    </h2>
+
+    <div
+        class="drop-zone"
+        id="drop-zone"
+    >
+
+        <div class="upload-icon">
+
+            💧
+
+        </div>
+
+        <h3>
+
+            Drag & Drop PDF
+
+        </h3>
+
+        <p>
+
+            or
+
+        </p>
+
+        <label
+            class="browse-btn"
+            for="pdf-upload"
+        >
+
+            Browse PDF
+
+        </label>
+
+        <input
+            hidden
+            id="pdf-upload"
+            type="file"
+            accept=".pdf"
+        >
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    class="glass-card hidden"
+    id="file-card"
+>
+
+    <h2>
+
+        Selected PDF
+
+    </h2>
+
+    <div class="file-info">
+
+        <div class="file-left">
+
+            <div class="pdf-icon">
+
+                📄
+
+            </div>
+
+            <div>
+
+                <h3 id="file-name">
+
+                    report.pdf
+
+                </h3>
+
+                <p id="file-size">
+
+                    3.1 MB
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <button
+            class="danger-btn"
+            id="remove-file"
+        >
+
+            Remove
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Watermark Type
+
+    </h2>
+
+    <div class="radio-wrapper">
+
+        <label>
+
+            <input
+                checked
+                name="watermark"
+                type="radio"
+                value="text"
+            >
+
+            Text
+
+        </label>
+
+        <label>
+
+            <input
+                name="watermark"
+                type="radio"
+                value="image"
+            >
+
+            Image
+
+        </label>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    class="glass-card"
+    id="text-section"
+>
+
+    <h2>
+
+        Text Watermark
+
+    </h2>
+
+    <label>
+
+        Watermark Text
+
+    </label>
+
+    <input
+        id="watermark-text"
+        placeholder="CONFIDENTIAL"
+        type="text"
+    >
+
+    <div class="grid-2 mt-30">
+
+        <div>
+
+            <label>
+
+                Font Size
+
+            </label>
+
+            <input
+                type="number"
+                value="40"
+            >
+
+        </div>
+
+        <div>
+
+            <label>
+
+                Color
+
+            </label>
+
+            <input
+                type="color"
+                value="#A97248"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    class="glass-card hidden"
+    id="image-section"
+>
+
+    <h2>
+
+        Image Watermark
+
+    </h2>
+
+    <label
+        class="browse-btn"
+        for="image-upload"
+    >
+
+        Upload PNG / JPG
+
+    </label>
+
+    <input
+        hidden
+        id="image-upload"
+        type="file"
+        accept="image/*"
+    >
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Appearance
+
+    </h2>
+
+    <label>
+
+        Opacity
+
+    </label>
+
+    <input
+        id="opacity"
+        max="100"
+        min="0"
+        type="range"
+        value="40"
+    >
+
+    <label class="mt-30">
+
+        Rotation
+
+    </label>
+
+    <input
+        id="rotation"
+        max="360"
+        min="0"
+        type="range"
+        value="45"
+    >
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Position
+
+    </h2>
+
+    <select id="position">
+
+        <option>Center</option>
+
+        <option>Top Left</option>
+
+        <option>Top Center</option>
+
+        <option>Top Right</option>
+
+        <option>Middle Left</option>
+
+        <option>Middle Right</option>
+
+        <option>Bottom Left</option>
+
+        <option>Bottom Center</option>
+
+        <option>Bottom Right</option>
+
+    </select>
+
+</section>
+
+
+
+
+
+<section class="action-section">
+
+    <button
+        class="primary-btn"
+        id="watermark-btn"
+    >
+
+        Add Watermark
+
+    </button>
+
+</section>
+
+
+
+
+
+<section
+    class="glass-card hidden"
+    id="progress-card"
+>
+
+    <h2>
+
+        Processing...
+
+    </h2>
+
+    <div class="progress-bar">
+
+        <div
+            class="progress-fill"
+            id="progress-fill"
+        ></div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    class="glass-card hidden result-card"
+    id="result-card"
+>
+
+    <h2>
+
+        Watermark Added 🎉
+
+    </h2>
+
+    <p>
+
+        Your PDF is ready.
+
+    </p>
+
+    <button
+        class="primary-btn"
+        id="download-btn"
+    >
+
+        Download PDF
+
+    </button>
+
+</section>
+
+</main>
+
+
+
+
+
+<div
+    class="loading-overlay hidden"
+    id="loading-overlay"
+>
+
+    <div class="spinner"></div>
+
+    <p>
+
+        Applying Watermark...
+
+    </p>
+
+</div>
+
+
+
+
+
+<div
+    class="toast hidden"
+    id="toast"
+>
+
+    Success
+
+</div>
+<footer class="footer">
+
+    <p>
+
+        © 2026 TodoKit • Built with ❤️ by Krishna
+
+    </p>
+
+</footer>
+
+<script src="../js/tools/watermark.js"></script>
+
+</body>
+
+</html>

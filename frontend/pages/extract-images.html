@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Extract Images | TodoKit</title>
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/tools.css">
+
+    <link rel="icon" href="../favicon.ico">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <a href="../index.html">
+
+            <img src="../assets/todokit_icon_only.svg"> 
+            TodoKit
+
+        </a>
+
+    </div>
+
+    <nav>
+
+        <a href="../index.html">Home</a>
+
+        <a href="#">Documentation</a>
+
+        <a href="#">GitHub</a>
+
+    </nav>
+
+</header>
+
+
+
+
+
+<section class="hero fade-up">
+
+    <a
+        href="../index.html"
+        class="back-link"
+    >
+
+        ← Back to Home
+
+    </a>
+
+    <h1>
+
+        Extract Images
+
+    </h1>
+
+    <p>
+
+        Extract every embedded image from your PDF while preserving its original quality.
+
+    </p>
+
+</section>
+
+
+
+
+
+<main class="container">
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Upload PDF
+
+    </h2>
+
+    <div
+        id="drop-zone"
+        class="drop-zone"
+    >
+
+        <div class="upload-icon">
+
+            🖼️
+
+        </div>
+
+        <h3>
+
+            Drag & Drop PDF Here
+
+        </h3>
+
+        <p>
+
+            or
+
+        </p>
+
+        <label
+            for="pdf-upload"
+            class="browse-btn"
+        >
+
+            Browse PDF
+
+        </label>
+
+        <input
+            hidden
+            id="pdf-upload"
+            type="file"
+            accept=".pdf"
+        >
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    id="file-card"
+    class="glass-card hidden"
+>
+
+    <h2>
+
+        Selected PDF
+
+    </h2>
+
+    <div class="file-info">
+
+        <div class="file-left">
+
+            <div class="pdf-icon">
+
+                📄
+
+            </div>
+
+            <div>
+
+                <h3 id="file-name">
+
+                    document.pdf
+
+                </h3>
+
+                <p id="file-size">
+
+                    8.7 MB
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <button
+            id="remove-file"
+            class="danger-btn"
+        >
+
+            Remove
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Extraction Options
+
+    </h2>
+
+    <label>
+
+        Output Format
+
+    </label>
+
+    <select id="image-format">
+
+        <option value="original">
+
+            Original Format
+
+        </option>
+
+        <option value="png">
+
+            PNG
+
+        </option>
+
+        <option value="jpg">
+
+            JPG
+
+        </option>
+
+    </select>
+
+    <label class="mt-30">
+
+        JPG Quality
+
+    </label>
+
+    <input
+        type="range"
+        min="20"
+        max="100"
+        value="90"
+        id="quality-slider"
+    >
+
+</section>
+
+
+
+
+
+<section class="glass-card">
+
+    <h2>
+
+        Download Option
+
+    </h2>
+
+    <div class="radio-wrapper">
+
+        <label>
+
+            <input
+                checked
+                type="radio"
+                name="download"
+            >
+
+            Download ZIP
+
+        </label>
+
+        <label>
+
+            <input
+                type="radio"
+                name="download"
+            >
+
+            Download Individual Images
+
+        </label>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    id="preview-card"
+    class="glass-card hidden"
+>
+
+    <h2>
+
+        Extracted Images
+
+    </h2>
+
+    <div class="grid-4">
+
+        <img src="../assets/images/placeholder.png" alt="Image 1">
+
+        <img src="../assets/images/placeholder.png" alt="Image 2">
+
+        <img src="../assets/images/placeholder.png" alt="Image 3">
+
+        <img src="../assets/images/placeholder.png" alt="Image 4">
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="action-section">
+
+    <button
+        id="extract-btn"
+        class="primary-btn"
+    >
+
+        Extract Images
+
+    </button>
+
+</section>
+
+
+
+
+
+<section
+    id="progress-card"
+    class="glass-card hidden"
+>
+
+    <h2>
+
+        Extracting Images...
+
+    </h2>
+
+    <div class="progress-bar">
+
+        <div
+            id="progress-fill"
+            class="progress-fill"
+        ></div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section
+    id="result-card"
+    class="glass-card hidden result-card"
+>
+
+    <h2>
+
+        Extraction Complete 🎉
+
+    </h2>
+
+    <p>
+
+        12 images were extracted successfully.
+
+    </p>
+
+    <button
+        id="download-btn"
+        class="primary-btn"
+    >
+
+        Download ZIP
+
+    </button>
+
+</section>
+
+</main>
+
+
+
+
+
+<div
+    id="loading-overlay"
+    class="loading-overlay hidden"
+>
+
+    <div class="spinner"></div>
+
+    <p>
+
+        Extracting Images...
+
+    </p>
+
+</div>
+
+
+
+
+
+<div
+    id="toast"
+    class="toast hidden"
+>
+
+    Images Extracted Successfully
+
+</div>
+
+
+
+
+
+<footer class="footer">
+
+    <p>
+
+        © 2026 TodoKit • Built with ❤️ by Krishna
+
+    </p>
+
+</footer>
+
+
+
+
+
+<script src="../js/tools/extract-images.js"></script>
+
+</body>
+
+</html>

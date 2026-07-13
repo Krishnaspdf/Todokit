@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Pages | TodoKit</title>
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/tools.css">
+
+    <link rel="icon" href="../favicon.ico">
+
+</head>
+
+<body>
+
+<!-- ========================================= -->
+<!-- NAVBAR -->
+<!-- ========================================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <a href="../index.html">
+
+            <img src="../assets/todokit_icon_only.svg">
+            TodoKit
+
+        </a>
+
+    </div>
+
+    <nav>
+
+        <a href="../index.html">Home</a>
+
+        <a href="#">Documentation</a>
+
+        <a href="#">GitHub</a>
+
+    </nav>
+
+</header>
+
+
+
+
+
+<!-- ========================================= -->
+<!-- HERO -->
+<!-- ========================================= -->
+
+<section class="hero fade-up">
+
+    <a href="../index.html" class="back-link">
+
+        ← Back to Home
+
+    </a>
+
+    <h1>
+
+        Delete PDF Pages
+
+    </h1>
+
+    <p>
+
+        Remove unwanted pages from your PDF in seconds.
+        Select individual pages or specify page ranges while
+        preserving the remaining document.
+
+    </p>
+
+</section>
+
+
+
+
+
+<!-- ========================================= -->
+<!-- MAIN -->
+<!-- ========================================= -->
+
+<main class="container">
+
+
+
+
+<!-- Upload -->
+
+<section class="glass-card fade-up">
+
+    <h2>
+
+        Upload PDF
+
+    </h2>
+
+    <div
+        class="drop-zone"
+        id="drop-zone"
+    >
+
+        <div class="upload-icon">
+
+            🗑️
+
+        </div>
+
+        <h3>
+
+            Drag & Drop PDF Here
+
+        </h3>
+
+        <p>
+
+            or
+
+        </p>
+
+        <label
+            for="pdf-upload"
+            class="browse-btn"
+        >
+
+            Browse File
+
+        </label>
+
+        <input
+            id="pdf-upload"
+            type="file"
+            accept=".pdf"
+            hidden
+        >
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- File Preview -->
+
+<section
+    class="glass-card hidden"
+    id="file-card"
+>
+
+    <h2>
+
+        Selected File
+
+    </h2>
+
+    <div class="file-info">
+
+        <div class="file-left">
+
+            <div class="pdf-icon">
+
+                📄
+
+            </div>
+
+            <div>
+
+                <h3 id="file-name">
+
+                    resume.pdf
+
+                </h3>
+
+                <p id="file-size">
+
+                    2.4 MB
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <button
+            id="remove-file"
+            class="danger-btn"
+        >
+
+            Remove
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- Delete Method -->
+
+<section class="glass-card">
+
+    <h2>
+
+        Delete Method
+
+    </h2>
+
+    <div class="radio-wrapper">
+
+        <label>
+
+            <input
+                checked
+                type="radio"
+                name="delete"
+                value="pages"
+            >
+
+            Delete Specific Pages
+
+        </label>
+
+        <label>
+
+            <input
+                type="radio"
+                name="delete"
+                value="range"
+            >
+
+            Delete Page Range
+
+        </label>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- Page Numbers -->
+
+<section
+    class="glass-card"
+    id="page-list-card"
+>
+
+    <h2>
+
+        Pages to Delete
+
+    </h2>
+
+    <label>
+
+        Enter page numbers separated by commas
+
+    </label>
+
+    <input
+
+        id="pages"
+
+        type="text"
+
+        placeholder="Example: 2,5,8,11"
+
+    >
+
+</section>
+
+
+
+
+
+<!-- Range -->
+
+<section
+    class="glass-card hidden"
+    id="range-card"
+>
+
+    <h2>
+
+        Delete Range
+
+    </h2>
+
+    <div class="range-grid">
+
+        <div>
+
+            <label>
+
+                From
+
+            </label>
+
+            <input
+                id="from-page"
+                type="number"
+                value="1"
+                min="1"
+            >
+
+        </div>
+
+        <div>
+
+            <label>
+
+                To
+
+            </label>
+
+            <input
+                id="to-page"
+                type="number"
+                value="5"
+                min="1"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- Action -->
+
+<section class="action-section">
+
+    <button
+        id="delete-btn"
+        class="primary-btn"
+    >
+
+        Delete Pages
+
+    </button>
+
+</section>
+
+
+
+
+
+<!-- Progress -->
+
+<section
+    id="progress-card"
+    class="glass-card hidden"
+>
+
+    <h2>
+
+        Processing...
+
+    </h2>
+
+    <div class="progress-bar">
+
+        <div
+            id="progress-fill"
+            class="progress-fill"
+        ></div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- Result -->
+
+<section
+    id="result-card"
+    class="glass-card hidden result-card"
+>
+
+    <h2>
+
+        Success 🎉
+
+    </h2>
+
+    <p>
+
+        The selected pages have been removed successfully.
+
+    </p>
+
+    <button
+        id="download-btn"
+        class="primary-btn"
+    >
+
+        Download PDF
+
+    </button>
+
+</section>
+
+</main>
+
+
+
+
+
+<!-- Loading -->
+
+<div
+    id="loading-overlay"
+    class="loading-overlay hidden"
+>
+
+    <div class="spinner"></div>
+
+    <p>
+
+        Removing Pages...
+
+    </p>
+
+</div>
+
+
+
+
+
+<!-- Toast -->
+<div
+    id="toast"
+    class="toast hidden"
+>
+    PDF Updated Successfully
+</div>
+<!-- Footer -->
+<footer class="footer">
+    <p>
+        © 2026 TodoKit • Built with ❤️ by Krishna
+    </p>
+</footer>
+<script src="../js/tools/delete.js"></script>
+</body>
+</html>

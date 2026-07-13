@@ -1,0 +1,111 @@
+/* ==========================================
+   TODOKIT DESIGN SYSTEM
+   Version: 1.0
+========================================== */
+
+:root {
+
+    /* ======================================
+       COLORS
+    ====================================== */
+
+    --color-background: #F7EAE1;
+    --color-surface: #FFF8F3;
+    --color-card: #FFFFFF;
+
+    --color-primary: #A6714C;
+    --color-primary-light: #D08F61;
+    --color-secondary: #E8BB9D;
+
+    --color-text: #24150B;
+    --color-text-light: #4D321F;
+    --color-muted: #8B6B56;
+
+    --color-border: #E8BB9D;
+    --color-hover: #F3DED0;
+
+    --color-success: #3E8E5B;
+    --color-danger: #D9534F;
+    --color-warning: #E09F3E;
+
+    /* ======================================
+       TYPOGRAPHY
+    ====================================== */
+
+    --font-heading: "Poppins", sans-serif;
+    --font-body: "Inter", sans-serif;
+
+    --fs-xs: 0.75rem;      /* 12px */
+    --fs-sm: 0.875rem;     /* 14px */
+    --fs-base: 1rem;       /* 16px */
+    --fs-lg: 1.125rem;     /* 18px */
+    --fs-xl: 1.25rem;      /* 20px */
+    --fs-2xl: 1.5rem;      /* 24px */
+    --fs-3xl: 2rem;        /* 32px */
+    --fs-4xl: 2.75rem;     /* 44px */
+    --fs-5xl: 3.5rem;      /* 56px */
+
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+
+    --line-height: 1.6;
+
+    /* ======================================
+       SPACING
+    ====================================== */
+
+    --space-1: 0.25rem;     /* 4px */
+    --space-2: 0.5rem;      /* 8px */
+    --space-3: 0.75rem;     /* 12px */
+    --space-4: 1rem;        /* 16px */
+    --space-5: 1.5rem;      /* 24px */
+    --space-6: 2rem;        /* 32px */
+    --space-7: 3rem;        /* 48px */
+    --space-8: 4rem;        /* 64px */
+    --space-9: 6rem;        /* 96px */
+    --space-10: 8rem;       /* 128px */
+
+    /* ======================================
+       BORDER RADIUS
+    ====================================== */
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-pill: 999px;
+
+    /* ======================================
+       SHADOWS
+    ====================================== */
+
+    --shadow-sm: 0 4px 12px rgba(36, 21, 11, 0.08);
+
+    --shadow-md: 0 10px 25px rgba(36, 21, 11, 0.12);
+
+    --shadow-lg: 0 20px 40px rgba(36, 21, 11, 0.16);
+
+    /* ======================================
+       GLASSMORPHISM
+    ====================================== */
+
+    --glass-bg: rgba(255,255,255,0.45);
+    --glass-border: rgba(255,255,255,0.35);
+    --glass-blur: blur(16px);
+
+    /* ======================================
+       TRANSITIONS
+    ====================================== */
+
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+
+    /* ======================================
+       CONTAINER
+    ====================================== */
+
+    --container-width: 1200px;
+}

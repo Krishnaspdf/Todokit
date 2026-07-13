@@ -1,0 +1,178 @@
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+#hero {
+
+    max-width: var(--container-width);
+
+    margin: 0 auto;
+
+    min-height: calc(100vh - 140px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: var(--space-9) var(--space-6);
+
+}
+
+/* ==========================
+   Hero Content
+========================== */
+
+.hero-content{
+
+    max-width: 800px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: var(--space-5);
+
+}
+
+/* ==========================
+   Hero Icon
+========================== */
+
+.hero-icon{
+
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 4rem;
+
+    background: linear-gradient(
+        135deg,
+        var(--color-secondary),
+        var(--color-primary-light)
+    );
+
+    border-radius: 50%;
+
+    box-shadow: var(--shadow-lg);
+
+    transition: var(--transition-normal);
+
+}
+
+.hero-icon:hover{
+
+    transform: translateY(-8px) scale(1.05);
+
+}
+
+/* ==========================
+   Heading
+========================== */
+
+#hero h1{
+
+    font-family: var(--font-heading);
+
+    font-size: var(--fs-5xl);
+
+    font-weight: var(--fw-bold);
+
+    color: var(--color-text);
+
+    line-height: 1.15;
+
+}
+
+/* ==========================
+   Paragraph
+========================== */
+
+#hero p{
+
+    font-family: var(--font-body);
+
+    font-size: var(--fs-lg);
+
+    color: var(--color-text-light);
+
+    max-width: 650px;
+
+    line-height: 1.8;
+
+}
+
+/* ==========================
+   Button
+========================== */
+
+#get-started{
+
+    margin-top: var(--space-3);
+
+    padding: 18px 42px;
+
+    background: linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-primary-light)
+    );
+
+    color: white;
+
+    font-family: var(--font-heading);
+
+    font-size: var(--fs-base);
+
+    font-weight: var(--fw-semibold);
+
+    border-radius: var(--radius-pill);
+
+    box-shadow: var(--shadow-md);
+
+    transition: var(--transition-normal);
+
+}
+
+#get-started:hover{
+
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow-lg);
+
+}
+
+/* ==========================
+   Decorative Background
+========================== */
+
+#hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:180px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:700px;
+    height:700px;
+
+    background:radial-gradient(
+        circle,
+        rgba(232,187,157,0.35),
+        transparent 70%
+    );
+
+    filter:blur(80px);
+
+    z-index:-1;
+
+}
